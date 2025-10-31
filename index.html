@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Redes Sociales — Huella Digital + Calculadora de Riesgo</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0f1724;
+    --muted:#9aa6b2;
+    --accent1:#1d3557;
+    --accent2:#2a9d8f;
+    --glass: rgba(255,255,255,0.04);
+    --success:#2a9d8f;
+    --danger:#e63946;
+    --gold:#f4c430;
+    --container:1100px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,#f4f7fb 0%, #eef3f8 55%);
+    color:#06202a;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    background: linear-gradient(90deg, var(--accent1), #457b9d);
+    color:white;
+    padding:48px 20px;
+    text-align:center;
+  }
+  header h1{font-family:'Montserrat';margin:0;font-size:28px}
+  header p{margin:8px 0 0; opacity:0.9}
+
+  main{max-width:var(--container); margin:28px auto; padding:0 20px;}
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:20px;
+    align-items:start;
+  }
+
+  /* Left column: content */
+  .card{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 6px 18px rgba(23,43,77,0.06);
+  }
+  h2{margin-top:0;color:var(--accent1);font-family:'Montserrat'}
+  .app-block{background:#f7fbfc;border-radius:8px;padding:14px;margin-bottom:14px}
+  .case{background:#fff2f2;border-left:6px solid var(--danger);padding:12px;border-radius:8px;margin-bottom:12px}
+  .tutorial{background:#f1fbf6;border-left:6px solid var(--accent2);padding:12px;border-radius:8px;margin-bottom:12px}
+
+  /* Right column: calculator */
+  .calculator {
+    position:sticky; top:24px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .calc-card{
+    background:linear-gradient(180deg,#ffffff,#fbfdff);
+    padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(14,30,46,0.06);
+  }
+  label{display:block;font-weight:600;margin-bottom:6px;font-size:13px;color:#11303b}
+  .row{display:flex;gap:10px}
+  input[type="range"]{width:100%}
+  select,input[type="number"],input[type="text"]{
+    width:100%; padding:8px 10px;border-radius:8px;border:1px solid #d7e3ea;background:white;
+  }
+  .small{font-size:13px;color:var(--muted)}
+  .progress {
+    height:18px;background:linear-gradient(90deg,#e6eef2,#ffffff);border-radius:999px;overflow:hidden;border:1px solid #e6eef2;
+  }
+  .progress > .bar {height:100%; width:0%; background:linear-gradient(90deg,var(--danger),var(--gold),var(--success)); transition:width 600ms ease;}
+  .score-big{font-size:36px;font-weight:800;margin:8px 0;color:#0b2a2f}
+  .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);font-weight:600;color:#0b2a2f;font-size:13px}
+
+  button.btn{
+    background:var(--accent1); color:white; padding:10px 12px;border-radius:10px;border:0;font-weight:700;cursor:pointer;
+  }
+  button.secondary{background:#f3f7fb;color:var(--accent1);border:1px solid #d9e6ef}
+  .muted{color:var(--muted);font-size:14px}
+  .recommendations{display:grid;gap:8px}
+  .rec{background:#fff;border-radius:8px;padding:10px;border:1px solid #eef4f7}
+
+  footer{margin:32px 0 60px;text-align:center;color:var(--muted);font-size:13px}
+  @media (max-width:980px){
+    .grid{grid-template-columns:1fr}
+    .calculator{position:static}
+  }
+  /* accessibility focus */
+  :focus{outline:3px solid rgba(42,157,143,0.18);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Redes Sociales: Tu Huella Digital Permanente</h1>
+  <p>Guía, casos reales y una herramienta para evaluar tu exposición digital</p>
+</header>
+
+<main>
+  <div class="grid">
+    <!-- LEFT: content -->
+    <div>
+      <section class="card" aria-labelledby="intro-title">
+        <h2 id="intro-title">Resumen y por qué importa</h2>
+        <p>Las plataformas recopilan datos (perfil, patrones de uso, ubicación, contenido, metadatos) y los usan para recomendaciones, publicidad y moderación. Entender esto te ayuda a reducir riesgos: robo de identidad, ciberacoso, exposición de información sensible y consecuencias en la salud mental.</p>
+      </section>
+
+      <section class="card" aria-labelledby="compar-title">
+        <h2 id="compar-title">Comparativa: Instagram · TikTok · WhatsApp</h2>
+
+        <div class="app-block" aria-label="Instagram">
+          <h3>Instagram (Meta)</h3>
+          <ul>
+            <li>Recolecta: fotos, ubicación, identificadores del dispositivo, datos biométricos y comportamiento.</li>
+            <li>Uso: personalización, anuncios y seguridad.</li>
+            <li>Control: cuenta privada, revisión de etiquetas, filtros de comentarios.</li>
+          </ul>
+        </div>
+
+        <div class="app-block" aria-label="TikTok">
+          <h3>TikTok</h3>
+          <ul>
+            <li>Recolecta: audio, video, comportamiento, posibles datos biométricos.</li>
+            <li>Uso: recomendaciones agresivas, anuncios y análisis.</li>
+            <li>Control: privacidad de cuenta, límites de mensajes y seguridad en 2 pasos.</li>
+          </ul>
+        </div>
+
+        <div class="app-block" aria-label="WhatsApp">
+          <h3>WhatsApp</h3>
+          <ul>
+            <li>Recolecta: número, metadatos de uso y transacciones.</li>
+            <li>Distintivo: cifrado extremo a extremo para mensajes personales.</li>
+            <li>Control: ajustes de visibilidad de foto/estado y quién puede agregarte a grupos.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="cases-title">
+        <h2 id="cases-title">Casos Reales — impacto</h2>
+        <div class="case" role="article" aria-label="Caso Molly Russell">
+          <h3>Molly Russell (Instagram)</h3>
+          <p>Exposición prolongada a contenidos dañinos relacionada con su suicidio en 2017. Abrió debate sobre responsabilidad algorítmica y protección de jóvenes en plataformas.</p>
+        </div>
+
+        <div class="case" role="article" aria-label="Caso periodista">
+          <h3>Periodista víctima de ciberacoso</h3>
+          <p>Simulación de subasta y odio en Twitter, gran repercusión y detenciones. Ejemplo de cómo el anonimato y la viralidad amplifican el daño.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="tutorial-title">
+        <h2 id="tutorial-title">Tutorial destacado: Ajustes de privacidad esenciales</h2>
+        <div class="tutorial">
+          <h4>Instagram</h4>
+          <ol>
+            <li>Cuenta privada → Perfil → Menú → Configuración y privacidad → Privacidad de la cuenta</li>
+            <li>Revisar etiquetas y menciones → activar aprobación manual</li>
+            <li>Ocultar comentarios ofensivos y filtrar solicitudes</li>
+          </ol>
+
+          <h4>Facebook</h4>
+          <ol>
+            <li>Visibilidad: limitar publicaciones futuras a "Amigos" y restringir publicaciones pasadas</li>
+            <li>Búsqueda: quién puede encontrarte por teléfono o email → "Solo yo" o "Amigos"</li>
+            <li>Revisión de etiquetado y publicaciones antes de aparecer en tu perfil</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT: calculator -->
+    <aside class="calculator" aria-label="Calculadora de riesgo digital">
+      <div class="calc-card" role="region" aria-labelledby="calc-title">
+        <h2 id="calc-title">Calculadora de Riesgo Digital</h2>
+        <p class="small muted">Responde con honestidad: la herramienta pondrá tu exposición en una escala 0–100 y te dará pasos concretos.</p>
+
+        <form id="risk-form" onsubmit="return false" aria-label="Formulario calculadora">
+          <!-- Demográficos / Contexto -->
+          <label for="age">Edad (opcional)</label>
+          <input id="age" type="number" min="8" max="120" placeholder="30">
+
+          <label for="publicPosts">¿Tus cuentas son públicas o privadas?</label>
+          <select id="publicPosts" aria-describedby="publicPostsHelp">
+            <option value="0">Todas privadas</option>
+            <option value="25">Mayormente privadas</option>
+            <option value="50">Mixto</option>
+            <option value="75">Mayormente públicas</option>
+            <option value="100">Todas públicas</option>
+          </select>
+          <div id="publicPostsHelp" class="small muted">Más público → mayor exposición.</div>
+
+          <label for="sensitiveContent">¿Sueles publicar contenido sensible (opiniones extremas, datos personales, fotos comprometedoras)?</label>
+          <input id="sensitiveContent" type="range" min="0" max="100" value="30" aria-valuetext="level" />
+          <div class="small muted">0 = nunca · 100 = frecuentemente</div>
+
+          <label for="followers">Cantidad aproximada de seguidores</label>
+          <select id="followers">
+            <option value="0">0–100</option>
+            <option value="10">100–1k</option>
+            <option value="25">1k–10k</option>
+            <option value="50">10k–100k</option>
+            <option value="80">100k+</option>
+          </select>
+
+          <label for="location">¿Compartes ubicación en publicaciones o historias?</label>
+          <select id="location">
+            <option value="0">Nunca</option>
+            <option value="30">A veces</option>
+            <option value="70">Frecuentemente</option>
+            <option value="100">Siempre (geo-tag automático)</option>
+          </select>
+
+          <label for="twofa">¿Tienes autenticación de dos factores activa?</label>
+          <select id="twofa">
+            <option value="100">Sí, y con app (más seguro)</option>
+            <option value="60">Sí, por SMS</option>
+            <option value="0">No</option>
+          </select>
+
+          <label for="passwordReuse">¿Reutilizas contraseñas entre servicios?</label>
+          <select id="passwordReuse">
+            <option value="0">No, uso gestor</option>
+            <option value="40">A veces</option>
+            <option value="100">Sí, mismas en muchos sitios</option>
+          </select>
+
+          <label for="deviceSecurity">Seguridad del dispositivo (actualizaciones, bloqueo, antivirus)</label>
+          <select id="deviceSecurity">
+            <option value="0">Alta (siempre actualizado y bloqueo)</option>
+            <option value="40">Media</option>
+            <option value="90">Baja o sin bloqueo</option>
+          </select>
+
+          <label for="thirdParty">¿Conectaste apps/servicios de terceros (quizzes, juegos, login con terceros)?</label>
+          <select id="thirdParty">
+            <option value="0">No / muy pocas</option>
+            <option value="40">Algunas</option>
+            <option value="85">Muchas / permisos amplios</option>
+          </select>
+
+          <label for="mental">¿Existieron experiencias previas de ciberacoso o contenidos que afectaron tu salud mental?</label>
+          <select id="mental">
+            <option value="0">No</option>
+            <option value="40">Un par</option>
+            <option value="85">Sí, de forma significativa</option>
+          </select>
+
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button class="btn" onclick="calculateRisk()">Evaluar riesgo</button>
+            <button class="secondary" onclick="resetForm()" type="button">Reiniciar</button>
+          </div>
+        </form>
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid #eef4f7">
+
+        <div aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="small muted">Puntaje de riesgo</div>
+              <div class="score-big" id="scoreDisplay">—</div>
+            </div>
+            <div style="width:220px">
+              <div class="progress" aria-hidden="true">
+                <div class="bar" id="scoreBar" style="width:0%"></div>
+              </div>
+              <div class="small muted" style="margin-top:6px;text-align:right" id="scoreLabel">—</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="small muted">Desglose por áreas</div>
+            <div style="margin-top:8px" id="breakdown">
+              <!-- breakdown items -->
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="small muted">Recomendaciones</div>
+            <div class="recommendations" id="recs" style="margin-top:8px">
+              <!-- recommendations -->
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn" id="downloadBtn" onclick="downloadReport()" disabled>Descargar informe</button>
+            <button class="secondary" onclick="explainMethod()">Ver método</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" aria-hidden="true">
+        <h3>Interpretación rápida</h3>
+        <p class="muted"><strong>Bajo (0–33):</strong> buena postura; mantener y mejorar. <strong>Medio (34–66):</strong> hay puntos críticos a corregir. <strong>Alto (67–100):</strong> riesgo elevado — tomar acciones urgentes.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div>Esta página usa únicamente los datos introducidos localmente para calcular un puntaje orientativo. No se envía información a servidores externos.</div>
+  <div style="margin-top:8px">Proyecto Educativo • Ciberseguridad y Privacidad Digital • © 2025</div>
+</footer>
+
+<script>
+  /* ====== Algoritmo de cálculo ======
+     - La calculadora normaliza cada bloque a 0..100 y aplica pesos.
+     - Pesos (suma 100):
+        privacidadVisibilidad: 20,
+        contenido: 15,
+        seguidoresVisibilidad: 10,
+        localizacion: 10,
+        seguridadCuenta: 20,
+        seguridadDispositivo: 10,
+        terceros: 10,
+        historialImpacto: 5
+     - Resultado: 0 (muy seguro) -> 100 (muy expuesto)
+  */
+
+  function getVal(id){
+    const el = document.getElementById(id);
+    if(!el) return 0;
+    if(el.type === 'range' || el.tagName === 'SELECT' ) return Number(el.value);
+    if(el.type === 'number'){
+      const v = Number(el.value);
+      return isNaN(v)?0:v;
+    }
+    return 0;
+  }
+
+  function calculateRisk(){
+    // leer inputs
+    const publicPosts = getVal('publicPosts'); // 0..100
+    const sensitive = getVal('sensitiveContent'); // 0..100
+    const followers = getVal('followers'); // mapped values chosen
+    const location = getVal('location');
+    const twofa = Number(getVal('twofa')); // security: higher value means more secure - invert later
+    const passwordReuse = Number(getVal('passwordReuse')); // higher means worse
+    const deviceSecurity = Number(getVal('deviceSecurity')); // higher means worse
+    const thirdParty = Number(getVal('thirdParty'));
+    const mental = Number(getVal('mental'));
+
+    // Normalize some fields to risk scale (0 safer - 100 riskier)
+    const privacyVis = publicPosts; // already 0..100 (higher => more public => more risk)
+    const contentRisk = sensitive; // higher sensitive => more risk
+    const followersRisk = followers; // mapping: 0,10,25,50,80 roughly risk proportionate
+    const locRisk = location;
+    // account security: twofa (100 good), passwordReuse (higher bad)
+    const accountSecurityRisk = Math.max(0, 100 - twofa) + passwordReuse * 0.6; // combine -> higher = more risk
+    // deviceSecurity: user selected values already set as 0 safe, 40 med, 90 bad
+    const deviceRisk = deviceSecurity;
+    const thirdPartyRisk = thirdParty;
+    const historicalRisk = mental;
+
+    // Weights
+    const weights = {
+      privacidadVisibilidad: 20,
+      contenido: 15,
+      seguidoresVisibilidad: 10,
+      localizacion: 10,
+      seguridadCuenta: 20,
+      seguridadDispositivo: 10,
+      terceros: 10,
+      historialImpacto: 5
+    };
+
+    // Score calculation = weighted average of risks (0..100)
+    const score = (
+      privacyVis * weights.privacidadVisibilidad +
+      contentRisk * weights.contenido +
+      followersRisk * weights.seguidoresVisibilidad +
+      locRisk * weights.localizacion +
+      accountSecurityRisk * weights.seguridadCuenta +
+      deviceRisk * weights.seguridadDispositivo +
+      thirdPartyRisk * weights.terceros +
+      historicalRisk * weights.historialImpacto
+    ) / 100;
+
+    const finalScore = Math.round(score); // 0..100
+
+    renderScore(finalScore, {
+      privacyVis, contentRisk, followersRisk, locRisk, accountSecurityRisk: Math.round(accountSecurityRisk), deviceRisk, thirdPartyRisk, historicalRisk
+    });
+  }
+
+  function renderScore(score, parts){
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const bar = document.getElementById('scoreBar');
+    const label = document.getElementById('scoreLabel');
+    scoreDisplay.textContent = score;
+    bar.style.width = score + '%';
+    let interpretation = '';
+    if(score <= 33){ interpretation = 'BAJO'; bar.style.background = 'linear-gradient(90deg,#2a9d8f,#47c29a)'; }
+    else if(score <= 66){ interpretation = 'MEDIO'; bar.style.background = 'linear-gradient(90deg,#f4c430,#ff8a00)'; }
+    else { interpretation = 'ALTO'; bar.style.background = 'linear-gradient(90deg,#ff4d4f,#e63946)'; }
+    label.textContent = interpretation;
+
+    // Breakdown
+    const breakdown = document.getElementById('breakdown');
+    breakdown.innerHTML = '';
+    const lines = [
+      ['Visibilidad / Privacidad', parts.privacyVis],
+      ['Contenido publicado', parts.contentRisk],
+      ['Audiencia (seguidores)', parts.followersRisk],
+      ['Geo-localización compartida', parts.locRisk],
+      ['Seguridad de cuenta (2FA & contraseñas)', parts.accountSecurityRisk],
+      ['Seguridad del dispositivo', parts.deviceRisk],
+      ['Apps/servicios de terceros', parts.thirdPartyRisk],
+      ['Historial de impacto (ciberacoso)', parts.historicalRisk]
+    ];
+    lines.forEach(([title,val])=>{
+      const el = document.createElement('div');
+      el.style.display='flex'; el.style.justifyContent='space-between'; el.style.marginBottom='6px';
+      el.innerHTML = `<div class="small muted">${title}</div><div style="font-weight:700">${val}</div>`;
+      breakdown.appendChild(el);
+    });
+
+    // Recommendations
+    const recs = document.getElementById('recs');
+    recs.innerHTML = '';
+    const recList = generateRecommendations(score, parts);
+    recList.forEach(r=>{
+      const d = document.createElement('div'); d.className='rec';
+      d.innerHTML = `<div style="font-weight:600">${r.title}</div><div class="small muted" style="margin-top:6px">${r.detail}</div>`;
+      recs.appendChild(d);
+    });
+
+    // enable download
+    document.getElementById('downloadBtn').disabled = false;
+    // store last result for download
+    window._lastReport = { score, parts, recList, timestamp: new Date().toISOString(), inputs: readAllInputs() };
+  }
+
+  function generateRecommendations(score, p){
+    const recs = [];
+    // universal
+    recs.push({ title:'Activa autenticación fuerte (2FA)', detail:'Usá una app autenticadora (Authy, Google Authenticator) en lugar de SMS siempre que sea posible.'});
+    if(p.privacyVis > 40) recs.push({ title:'Revisa la privacidad de tus cuentas', detail:'Cambia cuentas públicas a privadas o limita la audiencia de publicaciones sensibles.'});
+    if(p.contentRisk > 50) recs.push({ title:'Evita compartir contenido sensible', detail:'No publiques datos personales, ubicaciones precisas o imágenes comprometedoras.'});
+    if(p.followersRisk > 40) recs.push({ title:'Administra tu audiencia', detail:'Revisa seguidores y elimina cuentas desconocidas o sospechosas.'});
+    if(p.locRisk > 30) recs.push({ title:'Desactiva geo-etiquetas', detail:'Evita que las publicaciones incluyan tu ubicación exacta.'});
+    if(p.accountSecurityRisk > 40) recs.push({ title:'Cambia contraseñas y usa gestor', detail:'Usá contraseñas únicas y un gestor para almacenarlas.'});
+    if(p.deviceRisk > 40) recs.push({ title:'Asegura tus dispositivos', detail:'Activa bloqueo con PIN/huella, actualiza el OS y evita instalar apps sospechosas.'});
+    if(p.thirdPartyRisk > 40) recs.push({ title:'Revisa permisos de apps y servicios', detail:'Revoca accesos innecesarios y elimina apps que no uses.'});
+    if(p.historicalRisk > 40) recs.push({ title:'Busca apoyo y registra incidentes', detail:'Guarda evidencias, denuncia contenido y busca apoyo si sufriste acoso.'});
+    if(score > 70) recs.unshift({ title:'ALERTA: riesgo alto', detail:'Actuá de inmediato: cambia contraseñas, activa 2FA, revisa privacidad y revoca accesos de terceros.'});
+    if(recs.length===0) recs.push({ title:'Buen trabajo', detail:'Tu configuración parece razonablemente segura. Mantén buenas prácticas y revisa periódicamente.'});
+    return recs.slice(0,6); // mostrar hasta 6
+  }
+
+  function resetForm(){
+    document.getElementById('risk-form').reset();
+    document.getElementById('scoreDisplay').textContent='—';
+    document.getElementById('scoreBar').style.width='0%';
+    document.getElementById('scoreLabel').textContent='—';
+    document.getElementById('breakdown').innerHTML='';
+    document.getElementById('recs').innerHTML='';
+    document.getElementById('downloadBtn').disabled = true;
+    window._lastReport = null;
+  }
+
+  function readAllInputs(){
+    const ids = ['age','publicPosts','sensitiveContent','followers','location','twofa','passwordReuse','deviceSecurity','thirdParty','mental'];
+    const out = {};
+    ids.forEach(id => { const el = document.getElementById(id); out[id]=el?el.value:null; });
+    return out;
+  }
+
+  function downloadReport(){
+    const report = window._lastReport;
+    if(!report) { alert('Calculá primero para generar un informe.'); return; }
+    const data = {
+      generado: report.timestamp,
+      puntaje: report.score,
+      desglose: report.parts,
+      recomendaciones: report.recList,
+      inputs: report.inputs
+    };
+    const text = `Informe de Riesgo Digital\nGenerado: ${data.generado}\nPuntaje: ${data.puntaje}\n\nDesglose:\n${Object.entries(data.desglose).map(([k,v])=>k+': '+v).join('\n')}\n\nRecomendaciones:\n${data.recomendaciones.map(r=>'- '+r.title+': '+r.detail).join('\n')}\n\n(Valores originales de formulario):\n${JSON.stringify(data.inputs,null,2)}`;
+    const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `informe_riesgo_${(new Date()).toISOString().slice(0,19).replace(/[:T]/g,'-')}.txt`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function explainMethod(){
+    alert('Método: la calculadora combina factores de visibilidad, contenido, seguridad de cuenta y dispositivos, permisos de terceros y experiencias previas. Es orientativa y no sustituye una auditoría profesional. Los pesos aplicados son explicativos: privacidad y seguridad de cuenta tienen mayor peso.');
+  }
+</script>
+</body>
+</html>
+
